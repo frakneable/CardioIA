@@ -14,7 +14,7 @@ intervalos entre batimentos (RR).
 
 ## 🎬 Vídeo
 
-**YouTube (não listado):** _link a adicionar_
+**YouTube (não listado):** https://youtu.be/H7YtVTxOYF0
 
 ## 📌 Arquivos
 

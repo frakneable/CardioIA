@@ -27,7 +27,8 @@ transmite para a nuvem e alimenta dashboards com alertas.
 | Ir Além 1 | API REST e cliente em Python, verificação de risco e e-mail automático | [`ir_alem_1/`](ir_alem_1/README.md) |
 | Ir Além 1 | Relatório: fluxo implementado | [`ir_alem_1/RELATORIO.pdf`](ir_alem_1/RELATORIO.pdf) · [`ir_alem_1/RELATORIO.md`](ir_alem_1/RELATORIO.md) |
 | Ir Além 2 | Notebook: regressão logística × rede neuromórfica LIF em séries de batimentos | [`ir_alem_2/series_temporais_lif.ipynb`](ir_alem_2/series_temporais_lif.ipynb) |
-| Ir Além 2 | Relatório comparativo e vídeo | [`ir_alem_2/RELATORIO.pdf`](ir_alem_2/RELATORIO.pdf) · [`ir_alem_2/README.md`](ir_alem_2/README.md) |
+| Ir Além 2 | Relatório comparativo | [`ir_alem_2/RELATORIO.pdf`](ir_alem_2/RELATORIO.pdf) · [`ir_alem_2/RELATORIO.md`](ir_alem_2/RELATORIO.md) |
+| Ir Além 2 | Vídeo de apresentação (YouTube, não listado) | https://youtu.be/H7YtVTxOYF0 |
 
 ## Parte 1 — Edge Computing
 
@@ -252,5 +253,5 @@ regressão logística cai para 0,589. Numa CPU, a LIF custa ~1.000× mais.
 
 ![Acurácia balanceada com ruído crescente](ir_alem_2/figuras/robustez.png)
 
-Notebook, resultados e vídeo: [`ir_alem_2/README.md`](ir_alem_2/README.md).
+Vídeo: https://youtu.be/H7YtVTxOYF0 · Notebook e resultados: [`ir_alem_2/README.md`](ir_alem_2/README.md).
 Relatório: [`ir_alem_2/RELATORIO.pdf`](ir_alem_2/RELATORIO.pdf).
