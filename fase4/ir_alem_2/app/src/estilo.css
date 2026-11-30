@@ -1,0 +1,43 @@
+:root { --primaria: #b03a48; --escura: #7d2532; --pos: #c0392b; --neg: #1e8449; --texto: #1c2430; --suave: #5b6675; --borda: #d9dee6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Palco escuro com o celular no centro (mesma ideia da Global Solution) */
+.palco { min-height: 100vh; padding: 20px 16px 24px; background: #261a1d; color: #f1e6e8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.palco-topo { text-align: center; max-width: 420px; }
+.palco-topo h1 { margin: 0; font-size: 1rem; font-weight: 400; }
+.palco-topo p { margin: 2px 0 0; font-size: .8125rem; color: #c4b1b5; }
+
+.celular { width: 100%; max-width: 360px; height: min(720px, calc(100vh - 110px)); min-height: 560px;
+  background: #f5f7fa; border: 10px solid #0b0f0e; border-radius: 40px; overflow: hidden;
+  display: flex; flex-direction: column; color: var(--texto); }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 4px;
+  font-size: .75rem; font-weight: 700; background: var(--escura); color: #fff; }
+.cabecalho { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; background: var(--escura); color: #fff; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--primaria);
+  display: grid; place-items: center; font-size: 1.2rem; }
+.nome { margin: 0; font-weight: 700; line-height: 1.2; }
+.sub { margin: 0; font-size: .75rem; opacity: .85; line-height: 1.2; }
+
+.conteudo { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.botao { display: block; width: 100%; text-align: center; background: var(--primaria); color: #fff; border: 0;
+  border-radius: 12px; padding: 13px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.botao:disabled { opacity: .4; cursor: default; }
+.botao.secundario { background: #fff; color: var(--primaria); border: 1.5px solid var(--primaria); }
+.previa { width: 100%; height: 220px; object-fit: contain; background: #000; border-radius: 12px; }
+.erro { margin: 0; background: #fdecea; color: #8a1f11; padding: 12px; border-radius: 10px; font-size: .9rem; }
+.cartao { background: #fff; border-radius: 12px; padding: 14px 16px; border-left: 6px solid var(--neg); }
+.cartao.positivo { border-left-color: var(--pos); }
+.cartao h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.positivo h2 { color: var(--pos); } .negativo h2 { color: var(--neg); }
+.cartao p { margin: 4px 0; }
+.barra { height: 10px; background: var(--borda); border-radius: 5px; overflow: hidden; margin: 6px 0; }
+.barra div { height: 100%; background: var(--primaria); }
+.detalhe { font-size: .8rem; color: var(--suave); }
+.aviso { font-size: .75rem; color: var(--suave); }
+
+@media (max-width: 480px) {
+  .palco { padding: 12px 8px; justify-content: flex-start; }
+  .celular { border-width: 8px; border-radius: 32px; height: calc(100vh - 100px); }
+}
