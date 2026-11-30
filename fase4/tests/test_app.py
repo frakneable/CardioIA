@@ -96,3 +96,11 @@ def test_download_falho_nao_derruba(tmp_path):
     ausente = tmp_path / "modelo_final.keras"
     assert prototipo.carregar_modelo_padrao(caminho=ausente, url="http://127.0.0.1:9/nao-existe.keras") is None
     assert not ausente.exists()
+
+
+def test_imagem_gigante_400_e_nao_500():
+    http, _ = cliente()
+    buf = io.BytesIO()
+    Image.new("L", (14000, 14000)).save(buf, format="PNG")
+    resposta = classificar(http, buf.getvalue())
+    assert resposta.status_code == 400 and resposta.get_json()["erro"]

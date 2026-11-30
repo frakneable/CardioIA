@@ -53,7 +53,7 @@ Celular simulado (React, porta 5173)  ── POST /api/v1/classificar (multipart
    ```
 3. Toque em **Escolher raio-X**, selecione uma imagem e toque em **Analisar**.
 
-Para testar, use imagens do conjunto de teste (`fase4/parte1/manifest.csv`, `split == "teste"`),
-que o modelo não viu no treino.
+Para testar, use os dois exemplos versionados em [`fase4/exemplos/`](../exemplos/README.md)
+(uma cardiomegalia e um normal do conjunto de teste, que o modelo não viu no treino).
 
 > Protótipo acadêmico, **não é diagnóstico**: o resultado não substitui a avaliação de um médico.

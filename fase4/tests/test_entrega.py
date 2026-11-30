@@ -21,3 +21,17 @@ def test_fases_anteriores_linkam_a_fase4():
     assert "fase4/README.md" in (RAIZ / "README.md").read_text(encoding="utf-8")
     for fase in ("fase2", "fase3"):
         assert "../fase4/README.md" in (RAIZ / fase / "README.md").read_text(encoding="utf-8"), fase
+
+
+def test_exemplos_de_raio_x_versionados_para_demonstracao():
+    exemplos = FASE4 / "exemplos"
+    assert {p.name for p in exemplos.glob("*.png")} >= {"raio-x-cardiomegalia.png", "raio-x-normal.png"}
+    for readme in ("parte2/README.md", "ir_alem_2/README.md"):
+        assert "exemplos/" in (FASE4 / readme).read_text(encoding="utf-8"), readme
+
+
+def test_documentacao_cita_limitacao_do_recorte_e_nao_exagera_idade():
+    for doc in ("parte1/RELATORIO.md", "parte2/README.md"):
+        assert "outros achados" in (FASE4 / doc).read_text(encoding="utf-8"), doc
+    readme = (FASE4 / "README.md").read_text(encoding="utf-8")
+    assert "acima de 60 anos, o desempenho é pior" not in readme

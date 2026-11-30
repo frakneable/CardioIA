@@ -14,7 +14,7 @@ from pathlib import Path
 import keras
 import numpy as np
 import tensorflow as tf
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .dados import SEMENTE
 
@@ -25,17 +25,31 @@ class ImagemInvalida(ValueError):
     """O arquivo enviado não é uma imagem que o Pillow consiga abrir."""
 
 
+def _para_cinza_8_bits(imagem: Image.Image) -> Image.Image:
+    """Tons de cinza em 8 bits. Imagens de 16 bits ou float (comuns em raio-X exportado de
+    DICOM) são reescaladas pelo mínimo e máximo, em vez de estourar em branco no corte em 255."""
+    if imagem.mode.startswith("I") or imagem.mode == "F":
+        valores = np.asarray(imagem, dtype=np.float64)
+        menor, maior = float(valores.min()), float(valores.max())
+        escala = (valores - menor) / (maior - menor) if maior > menor else np.zeros_like(valores)
+        return Image.fromarray(np.round(escala * 255).astype(np.uint8), mode="L")
+    return imagem.convert("L")
+
+
 def carregar_imagem(origem: Path | bytes) -> np.ndarray:
     """Abre um arquivo ou bytes de imagem e devolve float32 (224, 224, 3) em [0, 1]."""
     try:
         fonte = io.BytesIO(origem) if isinstance(origem, (bytes, bytearray)) else origem
         with Image.open(fonte) as imagem:
             imagem.load()
+            imagem = ImageOps.exif_transpose(imagem)      # foto de celular em retrato chega na posição certa
             if imagem.mode in ("RGBA", "LA", "P"):
                 fundo = Image.new("RGB", imagem.size, "black")
                 fundo.paste(imagem.convert("RGBA"), mask=imagem.convert("RGBA").getchannel("A"))
                 imagem = fundo
-            cinza = imagem.convert("L").resize((TAMANHO, TAMANHO), Image.LANCZOS)
+            cinza = _para_cinza_8_bits(imagem).resize((TAMANHO, TAMANHO), Image.LANCZOS)
+    except Image.DecompressionBombError as erro:
+        raise ImagemInvalida("a imagem é grande demais; envie uma radiografia de até ~90 megapixels") from erro
     except (UnidentifiedImageError, OSError, ValueError) as erro:
         raise ImagemInvalida("o arquivo enviado não é uma imagem válida (use PNG ou JPEG)") from erro
     x = np.asarray(cinza, dtype=np.float32) / 255.0

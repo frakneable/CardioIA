@@ -51,3 +51,33 @@ def test_dataset_lote_e_rotulos(tmp_path):
         x, y = next(iter(criar_dataset(caminhos, [0, 1, 0, 1, 1], lote=32, treino=treino)))
         assert tuple(x.shape) == (5, 224, 224, 3)
         assert y.dtype.name == "float32" and sorted(y.numpy().tolist()) == [0, 0, 1, 1, 1]
+
+
+# --- correções da revisão final ----------------------------------------------
+
+def test_imagem_gigante_vira_imagem_invalida():
+    buf = io.BytesIO()
+    Image.new("L", (14000, 14000)).save(buf, format="PNG")      # ~196 MP: bomba de descompressão
+    with pytest.raises(ImagemInvalida):
+        carregar_imagem(buf.getvalue())
+
+
+def test_png_16_bits_e_reescalado_e_nao_estoura():
+    gradiente = np.tile(np.linspace(0, 65535, 320, dtype=np.uint16)[None, :], (320, 1))
+    buf = io.BytesIO()
+    Image.fromarray(gradiente).save(buf, format="PNG")
+    assert Image.open(io.BytesIO(buf.getvalue())).mode.startswith("I")
+    x = carregar_imagem(buf.getvalue())
+    assert 0.4 < x.mean() < 0.6 and x.min() == pytest.approx(0, abs=0.01) and x.max() == pytest.approx(1, abs=0.01)
+
+
+def test_respeita_rotacao_exif():
+    retrato = Image.new("L", (100, 200), 0)
+    retrato.paste(255, (0, 0, 100, 100))                         # metade de cima branca
+    exif = Image.Exif()
+    exif[0x0112] = 6                                             # "girar 90° para exibir"
+    buf = io.BytesIO()
+    retrato.save(buf, format="JPEG", exif=exif.tobytes())
+    x = carregar_imagem(buf.getvalue())
+    # depois de aplicar o EXIF, a parte branca fica à direita
+    assert x[:, 150:, 0].mean() > 0.8 and x[:, :70, 0].mean() < 0.2

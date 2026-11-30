@@ -65,7 +65,8 @@ Detalhes: [`parte2/README.md`](parte2/README.md).
   EUA e não há raça/etnia para auditar.
 - **Posição do exame:** o modelo dá **mais falsos alarmes em exames AP** (0,33 × 0,20), efeito da
   projeção que aumenta o coração.
-- **Idade:** acima de 60 anos, o desempenho é pior.
+- **Idade:** acima de 60 anos, a sensibilidade é a mais alta, mas há mais falsos alarmes (FPR 0,375)
+  e a separação é a pior (AUC 0,766).
 - **Sexo:** a sensibilidade entre homens e mulheres difere no teste, mas não na validação, ou seja,
   a lacuna não é estável. Por isso, a mitigação por limiar por grupo não teve efeito.
 - **Recomendações:** mais dados por subgrupo, validação externa e monitoramento contínuo.

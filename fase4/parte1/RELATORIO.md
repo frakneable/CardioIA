@@ -44,5 +44,7 @@ roda no Google Colab.
 
 **Limitações:**
 - Os rótulos do NIH foram extraídos de laudos por processamento de linguagem natural, então têm ruído.
+- Os positivos incluem cardiomegalia com **outros achados** (derrame, edema…), e os negativos são só
+  exames sem achado nenhum. A rede pode aprender em parte "alterado × normal", e não só o coração.
 - O pareamento controla posição, sexo e idade, mas não outros fatores, como equipamento ou
   gravidade. Esses vieses são analisados no Ir Além 1.

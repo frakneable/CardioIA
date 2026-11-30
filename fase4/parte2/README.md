@@ -50,7 +50,10 @@ completos de validação e teste estão em [`metricas.json`](metricas.json).
   fine-tuning, imagens maiores ou GPU tendem a melhorar os números.
 - **Falsos negativos:** 110 dos 402 casos de cardiomegalia do teste passaram como normais. Numa
   triagem, o limiar pode ser baixado para aumentar a sensibilidade, ao custo de mais falsos alarmes.
-- **Limitações:** os rótulos do NIH vêm de laudos processados por NLP e têm ruído. O desempenho por
+- **Limitações:** os rótulos do NIH vêm de laudos processados por NLP e têm ruído. Os casos de
+  cardiomegalia podem ter **outros achados** junto (derrame, edema…), enquanto os normais não têm
+  nenhum. Parte do que a rede aprende pode ser "radiografia alterada × normal", e não só o tamanho
+  do coração. O desempenho por
   sexo, idade e posição do exame é analisado no [Ir Além 1](../ir_alem_1/README.md).
 
 ## 🖥️ Protótipo (Flask)
@@ -66,6 +69,9 @@ Página com upload de imagem e uma API JSON, que também é consumida pelo app m
 # na raiz do repositório
 .venv/bin/python fase4/parte2/app/app.py     # http://127.0.0.1:5050
 ```
+
+Para testar, envie os exemplos de [`fase4/exemplos/`](../exemplos/README.md) (uma cardiomegalia e um
+normal do conjunto de teste).
 
 - Na primeira execução, o modelo final é baixado da
   [Release](https://github.com/frakneable/CardioIA/releases/tag/fase4-modelos-v1) para
