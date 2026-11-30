@@ -1,7 +1,8 @@
 # CardioIA — Fase 3: Monitoramento Contínuo (IoT, Edge e Nuvem)
 
 > **Fases do projeto:** [Fase 1 — Batimentos de Dados](../README.md) ·
-> [Fase 2 — Diagnóstico Automatizado](../fase2/README.md) · Fase 3 (este documento)
+> [Fase 2 — Diagnóstico Automatizado](../fase2/README.md) · Fase 3 (este documento) ·
+> [Fase 4 — Visão Computacional](../fase4/README.md)
 
 Projeto acadêmico FIAP. Nesta fase o CardioIA vira um vestível simulado:
 um ESP32 que captura sinais vitais, processa e guarda os dados localmente,

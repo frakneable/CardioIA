@@ -1,5 +1,8 @@
 # CardioIA — Fase 2: Diagnóstico Automatizado
 
+> **Fases do projeto:** [Fase 1 — Batimentos de Dados](../README.md) · Fase 2 (este documento) ·
+> [Fase 3 — Monitoramento Contínuo](../fase3/README.md) · [Fase 4 — Visão Computacional](../fase4/README.md)
+
 Projeto acadêmico FIAP. Nesta fase o CardioIA ganha um primeiro "estetoscópio
 digital": um módulo que lê relatos de pacientes, reconhece sintomas, sugere
 diagnósticos e classifica o risco para priorizar a triagem.
