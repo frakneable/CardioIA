@@ -31,3 +31,13 @@ fase3/ir_alem_1/caixa_saida/
 # Ir Além 2 (fase3): dados baixados do PhysioNet e roteiro do vídeo
 fase3/ir_alem_2/dados/
 fase3/ir_alem_2/ROTEIRO_VIDEO.md
+
+# Desenho e planos de trabalho (material local)
+docs/superpowers/
+
+# Fase 4: dados do espelho HF, pesos dos modelos e roteiro do vídeo
+fase4/dados/
+fase4/modelos/*.keras
+fase4/ir_alem_2/ROTEIRO_VIDEO.md
+.expo/
+.superpowers/
