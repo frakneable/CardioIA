@@ -4,6 +4,7 @@
 > [Fase 2 — Diagnóstico Automatizado](fase2/README.md)
 > · [🎬 vídeo da Fase 2](https://www.youtube.com/watch?v=8BQs41V8JHo)
 > · [Fase 3 — Monitoramento Contínuo](fase3/README.md)
+> · [Fase 4 — Visão Computacional](fase4/README.md)
 
 Projeto acadêmico FIAP. Esta fase levanta, organiza e documenta as três bases de
 dados que alimentarão os módulos de Machine Learning, NLP, Visão Computacional e

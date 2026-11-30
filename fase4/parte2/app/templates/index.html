@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardioIA · Raio-X de tórax</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CardioIA <span>Assistente Cardiológico Virtual</span></h1>
+      <p>Envie um raio-X de tórax (PNG ou JPEG). A rede neural indica se há sinais de
+        <strong>cardiomegalia</strong> (coração aumentado).</p>
+    </header>
+
+    {% if not modelo_ok %}
+      <p class="alerta">O modelo não está disponível neste servidor. Veja o README para baixá-lo.</p>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="imagem" accept="image/png,image/jpeg" required>
+      <button type="submit">Analisar</button>
+    </form>
+
+    {% if erro %}
+      <p class="alerta">{{ erro }}</p>
+    {% endif %}
+
+    {% if resultado %}
+      <section class="resultado {{ 'positivo' if resultado.classe == 'Cardiomegalia' else 'negativo' }}">
+        <h2>{{ resultado.classe }}</h2>
+        <p>Probabilidade de cardiomegalia: <strong>{{ '%.0f' % (resultado.probabilidade * 100) }}%</strong></p>
+        <div class="barra"><div style="width: {{ '%.0f' % (resultado.probabilidade * 100) }}%"></div></div>
+        <p class="detalhe">Limiar de decisão: {{ '%.0f' % (resultado.limiar * 100) }}% (escolhido na validação) · modelo: {{ resultado.modelo }}</p>
+      </section>
+    {% endif %}
+
+    <footer>{{ aviso }}</footer>
+  </main>
+</body>
+</html>
