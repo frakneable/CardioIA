@@ -1,0 +1,18 @@
+:root { --fundo: #f5f7fa; --texto: #1c2430; --suave: #5b6675; --borda: #d9dee6; --pos: #c0392b; --neg: #1e8449; --primaria: #b03a48; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--primaria); }
+h1 span { display: block; font-size: 1rem; color: var(--suave); font-weight: 500; }
+form { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; padding: 16px; background: #fff; border: 1px solid var(--borda); border-radius: 10px; }
+input[type=file] { flex: 1; min-width: 0; }
+button { background: var(--primaria); color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font-size: 1rem; cursor: pointer; }
+.alerta { padding: 12px 16px; border-radius: 8px; background: #fdecea; color: #8a1f11; }
+.resultado { padding: 20px; background: #fff; border-radius: 10px; border-left: 6px solid var(--neg); }
+.resultado.positivo { border-left-color: var(--pos); }
+.resultado h2 { margin: 0 0 8px; }
+.positivo h2 { color: var(--pos); } .negativo h2 { color: var(--neg); }
+.barra { height: 10px; background: var(--borda); border-radius: 5px; overflow: hidden; }
+.barra div { height: 100%; background: var(--primaria); }
+.detalhe { color: var(--suave); font-size: .875rem; }
+footer { margin-top: 32px; color: var(--suave); font-size: .875rem; }

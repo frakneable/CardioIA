@@ -1,0 +1,5 @@
+flask==3.1.0
+requests==2.32.3
+Pillow==11.0.0
+numpy==2.4.6
+tensorflow==2.21.0
