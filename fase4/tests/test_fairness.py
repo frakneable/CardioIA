@@ -59,3 +59,30 @@ def test_limiares_por_grupo_igualam_tpr():
     df["pred"] = (df.prob >= df.sexo.map(limiares)).astype(int)
     tpr = metricas_por_grupo(df, "sexo")["tpr"]
     assert abs(tpr["A"] - tpr["B"]) <= 0.01
+
+
+# --- notebook e entregáveis do Ir Além 1 -------------------------------------
+
+from pathlib import Path  # noqa: E402
+
+import nbformat  # noqa: E402
+
+DIR = Path(__file__).resolve().parents[1] / "ir_alem_1"
+
+
+def test_notebook_executado_com_as_tres_analises():
+    nb = nbformat.read(DIR / "fairness.ipynb", as_version=4)
+    codigo = [c for c in nb.cells if c.cell_type == "code"]
+    assert codigo and all(c.execution_count for c in codigo)
+    assert not [o for c in codigo for o in c.outputs if o.output_type == "error"]
+    fonte = "\n".join(c.source for c in codigo)
+    for trecho in ('"sexo"', '"faixa_ampla"', '"posicao"', "metricas_por_grupo", "diferencas", "limiares_por_grupo"):
+        assert trecho in fonte, trecho
+
+
+def test_entregaveis_ir_alem_1():
+    for arquivo in ("README.md", "RELATORIO.md", "RELATORIO.pdf"):
+        assert (DIR / arquivo).is_file(), arquivo
+    paginas = (DIR / "RELATORIO.pdf").read_bytes().count(b"/Type /Page") - (DIR / "RELATORIO.pdf").read_bytes().count(b"/Type /Pages")
+    assert 1 <= paginas <= 2
+    assert len(list((DIR / "figuras").glob("*.png"))) >= 2
