@@ -122,6 +122,14 @@ def create_app(carregar_modelo=carregar_modelo_padrao, limiar: float | None = No
         return render_template("index.html", resultado=resultado, erro=erro, aviso=AVISO,
                                modelo_ok=modelo is not None)
 
+    @app.after_request
+    def liberar_cors_da_api(resposta):
+        # O app do Ir Além 2 rodando no navegador (Expo web, porta 8081) chama a API em outra
+        # porta. Upload multipart é uma "requisição simples" para o CORS: basta este cabeçalho.
+        if request.path.startswith("/api/"):
+            resposta.headers["Access-Control-Allow-Origin"] = "*"
+        return resposta
+
     @app.errorhandler(413)
     def grande_demais(_):
         return jsonify(erro="arquivo maior que 20 MB"), 413

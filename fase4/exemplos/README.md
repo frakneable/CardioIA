@@ -1,7 +1,7 @@
 # Exemplos de raio-X para demonstração
 
 Duas radiografias do **conjunto de teste** do NIH Chest X-ray (o modelo não as viu no treino),
-para testar o protótipo ([`../parte2/app/`](../parte2/app/app.py)) e o celular simulado
+para testar o protótipo ([`../parte2/app/`](../parte2/app/app.py)) e o app React Native
 ([`../ir_alem_2/`](../ir_alem_2/README.md)) sem baixar o dataset.
 
 | Arquivo | Original no NIH | Rótulo real | Probabilidade do modelo final |

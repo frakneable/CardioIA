@@ -104,3 +104,10 @@ def test_imagem_gigante_400_e_nao_500():
     Image.new("L", (14000, 14000)).save(buf, format="PNG")
     resposta = classificar(http, buf.getvalue())
     assert resposta.status_code == 400 and resposta.get_json()["erro"]
+
+
+def test_api_libera_cors_para_o_app_no_navegador():
+    http, _ = cliente()
+    assert classificar(http, png()).headers["Access-Control-Allow-Origin"] == "*"
+    assert classificar(http, b"", "vazio.png").headers["Access-Control-Allow-Origin"] == "*"
+    assert "Access-Control-Allow-Origin" not in http.get("/").headers

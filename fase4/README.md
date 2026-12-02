@@ -6,7 +6,7 @@
 
 Projeto acadêmico FIAP. Nesta fase, o CardioIA aprende a **ler radiografias de tórax**: uma rede
 neural convolucional identifica sinais de **cardiomegalia** (coração aumentado) e mostra o
-resultado num protótipo web e num app de celular simulado.
+resultado num protótipo web e num app mobile em React Native.
 
 ## 👨‍🎓 Integrantes
 - Victor Copque dos Reis — RM566821
@@ -25,8 +25,8 @@ resultado num protótipo web e num app de celular simulado.
 | 2 | Modelo final (pesos) | [Release `fase4-modelos-v1`](https://github.com/frakneable/CardioIA/releases/tag/fase4-modelos-v1) |
 | Ir Além 1 | Notebook de fairness (Colab) | [`ir_alem_1/fairness.ipynb`](ir_alem_1/fairness.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frakneable/CardioIA/blob/main/fase4/ir_alem_1/fairness.ipynb) |
 | Ir Além 1 | Relatório técnico (2 páginas) | [`ir_alem_1/RELATORIO.pdf`](ir_alem_1/RELATORIO.pdf) · [`.md`](ir_alem_1/RELATORIO.md) |
-| Ir Além 2 | App de celular simulado no navegador (React + Vite) | [`ir_alem_2/app/`](ir_alem_2/app/) · [README](ir_alem_2/README.md) |
-| Ir Além 2 | Vídeo de até 3 min (YouTube, não listado) | _link a adicionar_ |
+| Ir Além 2 | App mobile em React Native (Expo): upload e resultado | [`ir_alem_2/app/`](ir_alem_2/app/) · [README](ir_alem_2/README.md) · [prints](ir_alem_2/prints/) |
+| Ir Além 2 | Vídeo de até 3 min (YouTube, não listado) | https://youtu.be/wtYGyqPVYu8 |
 
 ## Parte 1 — Pré-processamento
 
@@ -73,12 +73,13 @@ Detalhes: [`parte2/README.md`](parte2/README.md).
 
 Detalhes: [`ir_alem_1/README.md`](ir_alem_1/README.md).
 
-## Ir Além 2 — App de celular (simulação)
+## Ir Além 2 — App mobile em React Native
 
-Uma tela de celular no navegador (React + Vite) envia o raio-X para a mesma API do protótipo e
-mostra a categoria detectada. É o formato usado pelo grupo na Global Solution.
+Um app **React Native (Expo)** escolhe o raio-X na galeria, envia para a mesma API do protótipo
+Flask e mostra a categoria detectada (Cardiomegalia ou Normal) com a probabilidade. Roda no celular
+(Expo Go), nos emuladores e no navegador (Expo web).
 
-Detalhes: [`ir_alem_2/README.md`](ir_alem_2/README.md).
+Vídeo: https://youtu.be/wtYGyqPVYu8 · Detalhes: [`ir_alem_2/README.md`](ir_alem_2/README.md).
 
 ## ✅ Critérios do enunciado
 
@@ -97,7 +98,7 @@ Detalhes: [`ir_alem_2/README.md`](ir_alem_2/README.md).
 # na raiz do repositório, com o .venv do projeto
 .venv/bin/python -m pytest -q                         # testes das fases 1 a 4
 .venv/bin/python fase4/parte2/app/app.py              # protótipo em http://127.0.0.1:5050
-cd fase4/ir_alem_2/app && npm install && npm run dev  # celular simulado em http://localhost:5173
+cd fase4/ir_alem_2/app && npm install && npm run web  # app React Native no navegador: http://localhost:8081
 ```
 
 O código reutilizável fica em [`cardioia_vc/`](cardioia_vc/): dados, leitura do espelho,
